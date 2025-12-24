@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tela de Amsler</title>
+    <!-- Google Fonts for a clean, modern look -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Sidebar navigation -->
+      <nav class="sidebar">
+        <!-- Amsler tab -->
+        <div id="nav-amsler" class="sidebar-item active" onclick="showPage('amsler')">
+          <!-- grid icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+          </svg>
+          <span>Tela de Amsler</span>
+        </div>
+        <!-- Exams tab -->
+        <div id="nav-exams" class="sidebar-item" onclick="showPage('exams')">
+          <!-- file icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+            <line x1="10" y1="9" x2="9" y2="9" />
+          </svg>
+          <span>Exames</span>
+        </div>
+        <!-- Orientation tab -->
+        <div id="nav-orientacao" class="sidebar-item" onclick="showPage('orientacao')">
+          <!-- info icon (speech bubbles or text lines) -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v4" />
+            <path d="M3 19a2 2 0 0 0 2 2h14l4 4V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z" />
+          </svg>
+          <span>Orientações</span>
+        </div>
+      </nav>
+      <!-- Main content area -->
+      <div class="content">
+        <!-- Amsler page content -->
+        <section id="page-amsler">
+          <h1>Tela de Amsler</h1>
+          <p>
+            Para realizar o teste de autoavaliação da mácula, mantenha a folha na
+            mesma distância que um material de leitura, geralmente, cerca de 35 cm.
+            Se você usa óculos para leitura ou lentes, use durante o teste.
+          </p>
+          <p>
+            Feche o olho esquerdo com a palma da sua mão e olhe para grade com o
+            olho direito, fixando o olhar no ponto central. Sem tirar o olhar do
+            ponto central, verifique se há linhas tortas, se falta parte da grade
+            ou se vê alguma mancha. Repita o teste tapando o olho direito e
+            mantendo o esquerdo aberto.
+          </p>
+          <!-- Grid illustration -->
+          <img id="amsler-grid" src="amsler_grid.png" alt="Tela de Amsler" width="400" height="400" />
+          <!-- Print button -->
+          <button id="print-btn" onclick="printGrid()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            <span>Imprimir Tela de Amsler</span>
+          </button>
+          <hr />
+          <p class="disclaimer">
+            Este teste não substitui uma consulta oftalmológica profissional.
+          </p>
+        </section>
+        <!-- Exams page content (hidden by default) -->
+        <section id="page-exams" style="display: none;">
+          <h1>Solicitação de Exames</h1>
+          <div class="a4-wrapper">
+            <div class="a4-page">
+              <h2>HEMOGRAMA COMPLETO</h2>
+              <h3>SOROLOGIAS (IgM, IgG) PARA:</h3>
+              <ul>
+                <li>Toxoplasmose</li>
+                <li>Toxocaríase</li>
+                <li>Citomegalovírus</li>
+                <li>Herpes vírus</li>
+                <li>Bartonella</li>
+              </ul>
+              <ul>
+                <li>VDRL</li>
+                <li>FTAb-s</li>
+                <li>Anti HIV (1 e 2)</li>
+                <li>PPD</li>
+                <li>Igra (Quantiferon Gold para tuberculose)</li>
+                <li>VHS</li>
+                <li>Proteína C reativa (PCR)</li>
+                <li>Fator Reumatóide</li>
+                <li>HLA-B21</li>
+                <li>FAN</li>
+                <li>RX de Tórax</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <!-- Orientation page content (hidden by default) -->
+        <section id="page-orientacao" style="display: none;">
+          <h1>Orientações Cirúrgicas</h1>
+          <div class="a4-wrapper">
+            <div class="a4-page">
+              <p>ORIENTO SOBRE O QUADRO CLÍNICO E A GRAVIDADE DO CASO. INFORMO AO(À) PACIENTE E AO(À) ACOMPANHANTE (MARIDO/ESPOSA GILDÁSIO) OS BENEFÍCIOS DE SE SUBMETER AO PROCEDIMENTO CIRÚRGICO, OS RISCOS POTENCIAIS, AS ALTERNATIVAS POSSÍVEIS E OS PROBLEMAS QUE PODERÃO OCORRER NO PERÍODO DE RECUPERAÇÃO.</p>
+              <p>REALIZO UMA DISCUSSÃO DETALHADA COM O(A) PACIENTE E ACOMPANHANTE A RESPEITO DAS EXPECTATIVAS PÓS-OPERATÓRIAS, DAS PROBABILIDADES DE ÊXITO DESTE PROCEDIMENTO, INCLUINDO O DESFECHO VISUAL INCERTO DEVIDO ÀS CARACTERÍSTICAS DA LESÃO (INFORMO QUE SERÁ UMA TENTATIVA). REFORÇO QUE NÃO EXISTE GARANTIA ABSOLUTA SOBRE OS RESULTADOS A SEREM OBTIDOS, INDEPENDENTEMENTE DO TIPO DE CIRURGIA, DA BOA TÉCNICA CIRÚRGICA E ANESTÉSICA E DA EFICIÊNCIA DOS CUIDADOS MÉDICOS.</p>
+              <p>INFORMO QUE, DURANTE O PROCEDIMENTO, PODERÃO SURGIR OUTRAS SITUAÇÕES IMPREVISÍVEIS AINDA NÃO DIAGNOSTICADAS OU EMERGÊNCIAS QUE NECESSITEM MUDANÇAS NO PROCEDIMENTO PROPOSTO.</p>
+              <p>O(A) PACIENTE E ACOMPANHANTE TAMBÉM SÃO INFORMADOS DE QUE, EM PROCEDIMENTOS INVASIVOS COMO O CITADO, PODEM OCORRER COMPLICAÇÕES GERAIS, COMO SANGRAMENTO, INFECÇÕES, PROBLEMAS CARDIOVASCULARES E RESPIRATÓRIOS, OS QUAIS PODEM LEVAR À INTERNAÇÃO, INCAPACIDADE TEMPORÁRIA OU PERMANENTE, E ATÉ AO ÓBITO.</p>
+              <p>O(A) PACIENTE E ACOMPANHANTE SÃO INFORMADOS SOBRE A POSSIBILIDADE DE SENTIR DOR DURANTE E APÓS O PROCEDIMENTO, E SOBRE AS MEDIDAS ADOTADAS PELA INSTITUIÇÃO PARA O GERENCIAMENTO DESSA DOR.</p>
+              <p>TAMBÉM INFORMO SOBRE AS INSTRUÇÕES PÓS-OPERATÓRIAS, INCLUINDO MEDICAMENTOS, POSICIONAMENTO DA CABEÇA, LIMITAÇÕES DAS ATIVIDADES E A NECESSIDADE DE NOVA CIRURGIA (NO FUTURO E COM NOVOS CUSTOS) PARA REMOÇÃO DO ÓLEO DE SILICONE, CASO SEJA OPTADO POR ESTA SUBSTÂNCIA COMO TAMPÃO (DECISÃO INTRAOPERATÓRIA), ALÉM DE CONSULTAS E EXAMES DE ACOMPANHAMENTO.</p>
+              <p>ORIENTO AINDA SOBRE O USO DE AVASTIN OU LUCENTIS PRÉ-OPERATÓRIO, 3-5 DIAS ANTES DO</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
